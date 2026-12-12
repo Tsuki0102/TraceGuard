@@ -9,7 +9,7 @@
 ![Spring Boot](https://img.shields.io/badge/Spring%20Boot-2.7.18-green)
 ![Vue](https://img.shields.io/badge/Vue-3.x-brightgreen)
 ![MySQL](https://img.shields.io/badge/MySQL-8.0-orange)
-![License](https://img.shields.io/badge/License-大创项目-lightgrey)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 
 大学生创新训练计划项目 · 2026 第八届全球校园人工智能算法精英大赛（2026AIC）参赛作品
 
@@ -276,15 +276,14 @@ TraceGuard/
 │       └── sql/init.sql        # 数据库初始化（幂等 DDL）
 ├── frontend/                   # 前端 Vue 3 + Vite + Element Plus（32 页面）
 │   └── src/{views,components,api,router,utils}   # 含 AiAssistant 智能体侧边栏、判定溯源面板
-├── docs/                       # 全部文档（5 类，入口见 docs/README.md）
-│   ├── 01-需求与申报/ 02-设计与跟踪/ 03-报告/ 04-手册/ 05-参赛材料/
+├── docs/                       # 全部文档（4 类 + 图纸，入口见 docs/README.md）
+│   ├── 01-需求与申报/ 02-设计与跟踪/ 03-报告/ 04-手册/ assets/
 ├── samples/                    # 评测样例工程：Java×3 + Python/C/C++/Go×1 + benchmark(kilo/tenk) + dataset 标注集
 ├── demo-cases/                 # 演示用例（考勤/库存/图书）+ tools 自动填充脚本
 ├── integration-mock/           # Jira/禅道/企微/钉钉 集成 Mock 服务
-├── models/                     # bge-small-zh-v1.5 本地向量模型（ONNX）
+├── models/                     # bge-small-zh-v1.5 本地向量模型（ONNX，gitignore）
 ├── scripts/                    # 运维与评测脚本（deploy-windows / demo-seed / smoke72h / llm-judge-lab 判定实验等 30+）
-├── backups/                    # 本地备份导出（gitignore）
-├── docker-compose.yml / .env.example / .github/workflows/ci.yml
+├── LICENSE / docker-compose.yml / .env.example / .github/workflows/ci.yml
 ```
 
 ## 文档导航
@@ -293,11 +292,11 @@ TraceGuard/
 
 | 目录 | 内容 |
 |---|---|
-| [01-需求与申报](docs/01-需求与申报/) | 软件需求规格说明书 V1.1、大创申报表（脱敏版） |
-| [02-设计与跟踪](docs/02-设计与跟踪/) | 整体设计方案、技术白皮书 V1.2、**差距与改进编号台账**（GAP/AUD 唯一权威）、2026AIC 冲奖跟进清单 |
-| [03-报告](docs/03-报告/) | 评测综合报告、消融与同类对比、阈值标定、性能基准（kilo/tenk/F3）、增量分析 B3、可靠性、测试汇总 F2、引用清单 E2 等 15 份 |
+| [01-需求与申报](docs/01-需求与申报/) | 软件需求规格说明书 V1.1 |
+| [02-设计与跟踪](docs/02-设计与跟踪/) | 整体设计方案、技术白皮书 V1.2 |
+| [03-报告](docs/03-报告/) | 评测综合报告、消融与同类对比、阈值标定、性能基准（kilo/tenk/F3）、增量分析 B3、可靠性、测试汇总 F2、引用清单 E2 等 14 份 |
 | [04-手册](docs/04-手册/) | 用户操作手册、部署手册、评审快速体验指南、本地大模型部署指南、项目理解手册 |
-| [05-参赛材料](docs/05-参赛材料/) | 2026AIC 答辩 PPT 全案、演示视频口播稿与录制文档 |
+| [assets](docs/assets/) | 系统架构图、核心管线图、消融对比图、增量分析图（高清原图） |
 
 ## 支持的浏览器（GAP-042 / SRS 5.5.2）
 

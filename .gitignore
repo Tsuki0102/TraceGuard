@@ -1,7 +1,16 @@
+# ===== 比赛材料归档区（含答辩 PPT/视频/佐证材料/校内申报，禁止入库与外传） =====
+/归档-比赛材料-勿外传/
+/参赛材料/
+docs/05-参赛材料/
+*.mp4
+*.mov
+*.mkv
+
 # ===== 构建产物（可重建，无需纳入版本控制） =====
 backend/target/
 frontend/dist/
 frontend/node_modules/
+node_modules/
 installer-staging/
 *.class
 # OPS-06：jar 打包产物（installer-staging 内 fat jar 数十 MB，可重建不提交）
@@ -10,6 +19,9 @@ installer-staging/
 # ===== 安装包 / 发布产物 =====
 installer-out/
 dist-release/
+*.zip
+*.7z
+*.tar.gz
 
 # ===== 运行时数据 / 模型（OPS-06） =====
 uploads/
@@ -20,6 +32,15 @@ backend/uploads/
 backend/backups/
 scripts/smoke72h/
 backend/target-test-*.log
+
+# ===== 微调权重（仅保留 adapter 配置 / 曲线 / 指标，权重不入库） =====
+/saves/**/*.safetensors
+/saves/**/*.pt
+/saves/**/*.pth
+/saves/**/*.bin
+/saves/**/tokenizer.json
+/saves/checkpoint-*/
+scripts/finetune/data/
 
 # ===== 日志 / 临时 / 崩溃转储 =====
 logs/
@@ -35,6 +56,8 @@ hs_err_pid*
 # ===== 环境变量（含密钥，禁止提交） =====
 .env
 .env.local
+.env.*
+!.env.example
 
 # ===== IDE / 工具工作数据 =====
 .idea/
@@ -43,6 +66,7 @@ hs_err_pid*
 .codebuddy/
 .trae/
 .zcode/
+.screenshots/
 *.iml
 .settings/
 .project
@@ -50,10 +74,18 @@ hs_err_pid*
 
 # ===== 评测/实验中间产物（非交付物） =====
 backend/llm-verdicts.json
+backend/llm-verdicts-*.json
 tools/
 
 # ===== 本地演示会话产物（登录 cookie / 令牌，禁止入库） =====
 demo-cases/tools/cookies.txt
+
+# ===== Python 缓存 =====
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
 
 # ===== OS =====
 Thumbs.db
