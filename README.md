@@ -15,9 +15,11 @@
 
 **一句话定位**：上传需求文档与代码工程，逐条比对「需求写了什么」与「代码做了什么」，输出可溯源的一致性判定、缺陷行级定位与可导出的验收报告。
 
+<img src="screenshots/landing.webp" width="86%" alt="TraceGuard 产品封面" />
+
 <img src="screenshots/dashboard.webp" width="32%" alt="项目工作台" /> <img src="screenshots/analysis-results.webp" width="32%" alt="一致性校验结果" /> <img src="screenshots/defect-detail.webp" width="32%" alt="缺陷详情与判定溯源" />
 
-<sub>项目工作台 · 一致性校验结果 · 缺陷详情（含判定溯源）</sub>
+<sub>产品封面 · 项目工作台 · 一致性校验结果 · 缺陷详情（含判定溯源）</sub>
 
 </div>
 
@@ -56,16 +58,18 @@ powershell -ExecutionPolicy Bypass -File scripts\demo-seed.ps1 -BaseUrl http://l
 
 ## 界面截图
 
-> 全部截图取自真实运行环境（本机部署，未做数据修饰），演示数据为 [samples/ecommerce-order](samples/ecommerce-order/) 电商订单工程的实跑结果。
+> 全部截图取自真实运行环境（本机部署，未做数据修饰），演示数据为 [samples/ecommerce-order](samples/ecommerce-order/) 电商订单工程与内置考试样例的实跑结果。
 >
 > **技术状态如实说明**：下图中的一致性判定与缺陷结论当前**全部由规则引擎产出**——LLM 默认未启用，判定溯源显示为 `RULE_FALLBACK`（规则判定）。大模型是可选增强项，开启后才在规则结论之上叠加语义复核，开启方法见[大模型配置](#大模型llm配置)。
+>
+> **数据口径说明**：桌面截图取自管理员视角，可见项目 13 个（含样例基准工程、演示用例工程与历次评测工程）；按「评审快速体验」以 `demo` 账号登录时，受用户级数据隔离限制只可见 2 个预置项目（电商订单演示项目、在线考试系统）——两者数字差异属隔离口径，并非统计异常。项目管理列表页因保留了历次评测遗留的同名重复工程（`api-service` 等），不适合作为对外展示素材，未收录。
 
 ### 桌面端
 
-| 项目工作台 | 项目管理 |
+| 产品封面 | 项目工作台 |
 |---|---|
-| ![项目工作台](screenshots/dashboard.webp) | ![项目管理](screenshots/projects.webp) |
-| 项目总数 / 已分析 / 平均覆盖率 / 累计缺陷四张卡片，配项目状态分布、覆盖环图与使用趋势 | 状态·健康分·需求数·缺陷数横向可比，支持按状态与行业（样例基准/电商/教育…）筛选 |
+| ![产品封面](screenshots/landing.webp) | ![项目工作台](screenshots/dashboard.webp) |
+| 首屏一句话讲清价值主张（让代码回应每一行需求）与「演示 / 能力 / 洞察」三段入口 | 项目总数 / 已分析 / 平均覆盖率 / 累计缺陷四张 KPI 卡片，配项目状态分布、覆盖环图与使用趋势 |
 
 | 项目详情 | 需求分析 |
 |---|---|
@@ -77,7 +81,14 @@ powershell -ExecutionPolicy Bypass -File scripts\demo-seed.ps1 -BaseUrl http://l
 | ![一致性校验结果](screenshots/analysis-results.webp) | ![缺陷详情](screenshots/defect-detail.webp) |
 | 缺陷等级分布、缺陷类型分布（四类口径）、需求覆盖率、按分析任务时序的质量趋势 | 缺陷定位到文件第 59 行，给出需求原文/代码片段对照、缺陷原因与修复建议，判定溯源注明规则判定 |
 
-<!-- 待补充截图（P0）：登录页 → login.webp、产品封面 → landing.webp、移动端 → mobile-*.webp，补入后在此追加「### 移动端」小节 -->
+### 移动端
+
+| 移动端工作台 | 移动端项目详情 |
+|---|---|
+| <img src="screenshots/mobile-dashboard.webp" width="300" alt="移动端工作台" /> | <img src="screenshots/mobile-project-detail.webp" width="300" alt="移动端项目详情" /> |
+| KPI 卡纵向堆叠，顶部直达工作台/项目管理，「新建项目」「演示导览」一键可达 | 项目信息、覆盖率与健康度拆解（覆盖率 / 缺陷健康 / 需求上传 / 代码上传 / 分析状态）同屏可读 |
+
+> 桌面端与移动端为同一套前端（响应式布局），功能与数据口径完全一致。
 
 ## 系统架构
 
